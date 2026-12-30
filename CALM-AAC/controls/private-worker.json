@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Launch in the approved private subnet group with no public IP.",
+  "type": "object",
+  "properties": {
+    "control-id": {
+      "const": "BATCH-PRIVATE-WORKER"
+    },
+    "name": {
+      "const": "Private Worker"
+    },
+    "description": {
+      "const": "Launch in the approved private subnet group with no public IP."
+    },
+    "subnet_group": {
+      "const": "private-subnets"
+    },
+    "public_ip": {
+      "const": "DISABLED"
+    },
+    "$schema": {
+      "const": "https://batch-pilot.invalid/controls/private-worker.json"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "framework-reference": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "subnet_group",
+    "public_ip"
+  ],
+  "additionalProperties": false,
+  "$id": "https://batch-pilot.invalid/controls/private-worker.json",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.3/meta/control-requirement.json"
+    },
+    {
+      "$ref": "https://batch-pilot.invalid/standards/tier0-admission.json#/$defs/MappedControlRequirement"
+    }
+  ]
+}

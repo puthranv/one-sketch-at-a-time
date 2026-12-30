@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batch-pilot.invalid/controls/monitoring.json",
+  "type": "object",
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "notification_target",
+    "signals"
+  ],
+  "properties": {
+    "control-id": {
+      "const": "BATCH-MONITORING"
+    },
+    "name": {
+      "const": "Monitoring"
+    },
+    "description": {
+      "const": "Platform monitoring detects failed, timed-out and missed runs and notifies the service owner."
+    },
+    "notification_target": {
+      "const": "platform-alert-route"
+    },
+    "signals": {
+      "const": [
+        "delivery-dlq",
+        "worker-failure",
+        "completion-deadline"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.3/meta/control-requirement.json"
+    },
+    {
+      "$ref": "https://batch-pilot.invalid/standards/tier0-admission.json#/$defs/MappedControlRequirement"
+    }
+  ]
+}
