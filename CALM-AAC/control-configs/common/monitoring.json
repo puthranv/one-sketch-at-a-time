@@ -1,0 +1,14 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/monitoring.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/monitoring.json",
+  "control-id": "BATCH-MONITORING",
+  "name": "Monitoring",
+  "description": "Platform monitoring detects failed, timed-out and missed runs and notifies the service owner.",
+  "notification_target": "platform-alert-route",
+  "signals": [
+    "delivery-dlq",
+    "worker-failure",
+    "completion-deadline"
+  ],
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

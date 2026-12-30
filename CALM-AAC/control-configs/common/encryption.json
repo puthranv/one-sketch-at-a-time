@@ -1,0 +1,10 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/encryption.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/encryption.json",
+  "control-id": "BATCH-ENCRYPTION",
+  "name": "Encryption",
+  "description": "Use a platform KMS key for logs and platform-owned encrypted S3 buckets with TLS-only access.",
+  "logs": "platform-kms-key",
+  "buckets": "platform-encryption-and-tls-attestation",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

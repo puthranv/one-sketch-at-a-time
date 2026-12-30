@@ -1,0 +1,12 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/scoped-data-access.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/scoped-data-access.json",
+  "control-id": "BATCH-SCOPED-DATA-ACCESS",
+  "name": "Scoped Data Access",
+  "description": "Limit the task role to reading the input prefix and writing the output prefix.",
+  "input_node": "input-bucket",
+  "output_node": "output-bucket",
+  "read_action": "s3:GetObject",
+  "write_action": "s3:PutObject",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

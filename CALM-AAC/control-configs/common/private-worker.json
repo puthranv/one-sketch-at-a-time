@@ -1,0 +1,10 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/private-worker.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/private-worker.json",
+  "control-id": "BATCH-PRIVATE-WORKER",
+  "name": "Private Worker",
+  "description": "Launch in the approved private subnet group with no public IP.",
+  "subnet_group": "private-subnets",
+  "public_ip": "DISABLED",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/job-logging.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/job-logging.json",
+  "control-id": "BATCH-JOB-LOGGING",
+  "name": "Job Logging",
+  "description": "Write task logs to the modeled CloudWatch log group.",
+  "log_node": "job-logs",
+  "driver": "awslogs",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

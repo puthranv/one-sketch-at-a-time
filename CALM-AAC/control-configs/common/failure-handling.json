@@ -1,0 +1,10 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/failure-handling.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/failure-handling.json",
+  "control-id": "BATCH-FAILURE-HANDLING",
+  "name": "Failure Handling",
+  "description": "Bound Scheduler delivery retries and route undelivered invocations to the platform SQS DLQ.",
+  "delivery_target": "platform-sqs-dlq",
+  "runtime_failure": "platform-monitoring",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}

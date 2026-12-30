@@ -1,0 +1,12 @@
+{
+  "$schema": "https://batch-pilot.invalid/controls/run-semantics.json",
+  "$id": "https://batch-pilot.invalid/control-configs/common/run-semantics.json",
+  "control-id": "BATCH-RUN-SEMANTICS",
+  "name": "Run Semantics",
+  "description": "Fail missing input, deduplicate by business date and source version, serialize runs per dataset, and require an authorized replay.",
+  "missing_input": "fail-and-alert",
+  "deduplication_key": "dataset-date-source-version",
+  "overlap": "single-run-per-dataset",
+  "replay": "authorized-runbook",
+  "framework-reference": "FRAMEWORK-EXAMPLE"
+}
