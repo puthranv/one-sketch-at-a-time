@@ -1,0 +1,19 @@
+{
+  "https://batch-pilot.invalid/control-configs/common/encryption.json": "control-configs/common/encryption.json",
+  "https://batch-pilot.invalid/control-configs/common/failure-handling.json": "control-configs/common/failure-handling.json",
+  "https://batch-pilot.invalid/control-configs/common/job-logging.json": "control-configs/common/job-logging.json",
+  "https://batch-pilot.invalid/control-configs/common/monitoring.json": "control-configs/common/monitoring.json",
+  "https://batch-pilot.invalid/control-configs/common/private-worker.json": "control-configs/common/private-worker.json",
+  "https://batch-pilot.invalid/control-configs/common/run-semantics.json": "control-configs/common/run-semantics.json",
+  "https://batch-pilot.invalid/control-configs/common/scoped-data-access.json": "control-configs/common/scoped-data-access.json",
+  "https://batch-pilot.invalid/controls/encryption.json": "controls/encryption.json",
+  "https://batch-pilot.invalid/controls/failure-handling.json": "controls/failure-handling.json",
+  "https://batch-pilot.invalid/controls/job-logging.json": "controls/job-logging.json",
+  "https://batch-pilot.invalid/controls/monitoring.json": "controls/monitoring.json",
+  "https://batch-pilot.invalid/controls/private-worker.json": "controls/private-worker.json",
+  "https://batch-pilot.invalid/controls/run-semantics.json": "controls/run-semantics.json",
+  "https://batch-pilot.invalid/controls/scoped-data-access.json": "controls/scoped-data-access.json",
+  "https://batch-pilot.invalid/patterns/scheduled-batch-v1.json": "patterns/scheduled-batch-v1.json",
+  "https://batch-pilot.invalid/standards/batch-https-interface.json": "standards/batch-https-interface.json",
+  "https://batch-pilot.invalid/standards/tier0-admission.json": "standards/tier0-admission.json"
+}
