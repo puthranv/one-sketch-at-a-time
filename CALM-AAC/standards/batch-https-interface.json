@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "host-port-interface"
+    },
+    "protocol": {
+      "const": "HTTPS"
+    },
+    "port": {
+      "const": 443
+    },
+    "host": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]+$"
+    }
+  },
+  "required": [
+    "type",
+    "protocol",
+    "port",
+    "host"
+  ]
+}
