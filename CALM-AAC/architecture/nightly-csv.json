@@ -1,0 +1,334 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "metadata": {
+    "application": "nightly-csv",
+    "owner": "batch-platform-demo",
+    "environment": "sandbox",
+    "pattern": "scheduled-batch-v1",
+    "data_classification": "internal",
+    "criticality": "standard",
+    "cost_center": "demo-platform",
+    "change_reference": "DEMO-001"
+  },
+  "nodes": [
+    {
+      "unique-id": "nightly-scheduler",
+      "node-type": "service",
+      "name": "Nightly schedule",
+      "description": "Starts the batch task nightly.",
+      "metadata": {
+        "technology": "aws-eventbridge-scheduler",
+        "schedule": "cron(0 1 * * ? *)",
+        "time_zone": "Asia/Kolkata",
+        "max_delivery_attempts": 3,
+        "max_delivery_age_seconds": 900
+      },
+      "interfaces": [
+        {
+          "unique-id": "scheduler-api",
+          "definition-url": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+          "config": {
+            "type": "host-port-interface",
+            "protocol": "HTTPS",
+            "port": 443,
+            "host": "scheduler.ap-south-1.amazonaws.com"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "batch-worker",
+      "node-type": "service",
+      "name": "Batch worker",
+      "description": "Validates CSV rows and writes a summary.",
+      "metadata": {
+        "technology": "aws-ecs-fargate",
+        "cpu": 256,
+        "memory": 512,
+        "assign_public_ip": "DISABLED"
+      },
+      "interfaces": [
+        {
+          "unique-id": "ecs-run-task",
+          "definition-url": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+          "config": {
+            "type": "host-port-interface",
+            "protocol": "HTTPS",
+            "port": 443,
+            "host": "ecs.ap-south-1.amazonaws.com"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "input-bucket",
+      "node-type": "data-asset",
+      "name": "Input bucket",
+      "description": "Stores source CSV files.",
+      "metadata": {
+        "technology": "aws-s3",
+        "object_prefix": "incoming/"
+      },
+      "interfaces": [
+        {
+          "unique-id": "input-s3-api",
+          "definition-url": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+          "config": {
+            "type": "host-port-interface",
+            "protocol": "HTTPS",
+            "port": 443,
+            "host": "s3.ap-south-1.amazonaws.com"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "output-bucket",
+      "node-type": "data-asset",
+      "name": "Output bucket",
+      "description": "Stores generated summaries.",
+      "metadata": {
+        "technology": "aws-s3",
+        "object_prefix": "summaries/"
+      },
+      "interfaces": [
+        {
+          "unique-id": "output-s3-api",
+          "definition-url": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+          "config": {
+            "type": "host-port-interface",
+            "protocol": "HTTPS",
+            "port": 443,
+            "host": "s3.ap-south-1.amazonaws.com"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "job-logs",
+      "node-type": "service",
+      "name": "Job logs",
+      "description": "Records task execution logs.",
+      "metadata": {
+        "technology": "aws-cloudwatch-logs",
+        "retention_days": 30
+      },
+      "interfaces": [
+        {
+          "unique-id": "cloudwatch-logs-api",
+          "definition-url": "https://batch-pilot.invalid/standards/batch-https-interface.json",
+          "config": {
+            "type": "host-port-interface",
+            "protocol": "HTTPS",
+            "port": 443,
+            "host": "logs.ap-south-1.amazonaws.com"
+          }
+        }
+      ]
+    },
+    {
+      "unique-id": "batch-vpc",
+      "node-type": "network",
+      "name": "Batch VPC",
+      "description": "Batch VPC",
+      "metadata": {
+        "technology": "aws-vpc"
+      }
+    },
+    {
+      "unique-id": "private-subnets",
+      "node-type": "network",
+      "name": "Private subnet group",
+      "description": "Private subnet group",
+      "metadata": {
+        "technology": "aws-private-subnet-group"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "start-worker",
+      "description": "Start the Fargate task.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "nightly-scheduler",
+            "interfaces": [
+              "scheduler-api"
+            ]
+          },
+          "destination": {
+            "node": "batch-worker",
+            "interfaces": [
+              "ecs-run-task"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "read-input",
+      "description": "Read the CSV from S3.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "batch-worker"
+          },
+          "destination": {
+            "node": "input-bucket",
+            "interfaces": [
+              "input-s3-api"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "write-output",
+      "description": "Write the summary to S3.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "batch-worker"
+          },
+          "destination": {
+            "node": "output-bucket",
+            "interfaces": [
+              "output-s3-api"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "emit-logs",
+      "description": "Emit job logs during execution.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "batch-worker"
+          },
+          "destination": {
+            "node": "job-logs",
+            "interfaces": [
+              "cloudwatch-logs-api"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "vpc-contains-private-subnets",
+      "description": "Private worker subnet group belongs to the batch VPC.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "batch-vpc",
+          "nodes": [
+            "private-subnets"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "worker-deployed-in-private-subnets",
+      "description": "The worker runs inside the private subnet group.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "private-subnets",
+          "nodes": [
+            "batch-worker"
+          ]
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "nightly-csv-processing",
+      "name": "Nightly CSV processing",
+      "description": "Start the worker, read input, and write the summary. Logging occurs throughout execution.",
+      "transitions": [
+        {
+          "relationship-unique-id": "start-worker",
+          "sequence-number": 1,
+          "description": "Start the Fargate task.",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "read-input",
+          "sequence-number": 2,
+          "description": "Read the CSV from S3.",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "read-input",
+          "description": "Return the requested CSV data to the worker.",
+          "direction": "destination-to-source",
+          "sequence-number": 3
+        },
+        {
+          "relationship-unique-id": "write-output",
+          "sequence-number": 4,
+          "description": "Write the summary to S3.",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "emit-logs",
+          "sequence-number": 5,
+          "description": "Capture execution logs throughout the run. Listed last for readability.",
+          "direction": "source-to-destination"
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "security": {
+      "description": "Security control requirements",
+      "requirements": [
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/private-worker.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/private-worker.json"
+        },
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/encryption.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/encryption.json"
+        }
+      ]
+    },
+    "data": {
+      "description": "Data control requirements",
+      "requirements": [
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/scoped-data-access.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/scoped-data-access.json"
+        },
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/run-semantics.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/run-semantics.json"
+        }
+      ]
+    },
+    "operations": {
+      "description": "Operations control requirements",
+      "requirements": [
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/job-logging.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/job-logging.json"
+        },
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/monitoring.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/monitoring.json"
+        }
+      ]
+    },
+    "resilience": {
+      "description": "Resilience control requirements",
+      "requirements": [
+        {
+          "requirement-url": "https://batch-pilot.invalid/controls/failure-handling.json",
+          "config-url": "https://batch-pilot.invalid/control-configs/common/failure-handling.json"
+        }
+      ]
+    }
+  }
+}
